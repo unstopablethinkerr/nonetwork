@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXTGEN — Future Tech & Mobility Store</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #111827;
+      --accent-hover: #1e293b;
+      --badge: #0284c7;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Announcement Bar */
+    .announcement {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      padding: 8px 16px;
+      font-weight: 500;
+    }
+
+    /* Sticky Shopify Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .search-input {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      width: 190px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--ink); }
+    .cart-trigger {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-trigger:hover { background: var(--accent-hover); }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 24px 0 40px;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      background: #0f172a;
+      color: #fff;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 48px;
+      max-width: 600px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(4px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 2.5rem;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      color: #e2e8f0;
+      font-size: 1.02rem;
+    }
+    .btn-white {
+      background: #fff;
+      color: #0f172a;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 22px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 1.55rem; font-weight: 800; }
+    .link-btn {
+      background: none;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      color: var(--ink);
+    }
+
+    /* Collection Pills & Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .sort-select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #f1f5f9;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.04); }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 600;
+    }
+    .card-title {
+      margin: 4px 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card-title:hover { text-decoration: underline; }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-weight: 800; font-size: 1.05rem; }
+    .add-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .add-btn:hover { background: var(--accent-hover); }
+
+    /* Dedicated Product Page */
+    .breadcrumb {
+      padding: 20px 0 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .breadcrumb span { cursor: pointer; }
+    .breadcrumb span:hover { color: var(--ink); text-decoration: underline; }
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 44px;
+      padding: 16px 0 56px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .pdp-grid { grid-template-columns: 1fr; gap: 24px; }
+      .nav-links { display: none; }
+    }
+    .pdp-gallery {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      aspect-ratio: 4 / 3;
+    }
+    .pdp-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pdp-info h1 { margin: 6px 0 10px; font-size: 2rem; line-height: 1.2; }
+    .pdp-price { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
+    .pdp-desc { color: #334155; font-size: 0.96rem; margin-bottom: 22px; }
+    .variant-label { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; display: block; }
+    .variant-group { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .variant-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .variant-btn.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+    .pdp-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qty-box button {
+      width: 38px;
+      height: 44px;
+      border: none;
+      background: #f8fafc;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .qty-box span {
+      width: 40px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .pdp-add {
+      flex: 1;
+      height: 44px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .specs-list {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+    .spec-item {
+      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Shopify Slide-Over Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 50;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 400px;
+      max-width: 100vw;
+      height: 100vh;
+      background: #fff;
+      z-index: 60;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s ease;
+    }
+    .cart-drawer.open { right: 0; }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-head h3 { margin: 0; font-size: 1.1rem; }
+    .close-drawer {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--muted);
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+    .drawer-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-item img {
+      width: 68px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f1f5f9;
+    }
+    .drawer-item-info { flex: 1; }
+    .drawer-item-title { font-weight: 700; font-size: 0.9rem; }
+    .drawer-item-meta { font-size: 0.78rem; color: var(--muted); margin: 2px 0 6px; }
+    .mini-qty {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .mini-qty button {
+      border: none;
+      background: none;
+      padding: 2px 8px;
+      font-weight: 700;
+    }
+    .mini-qty span { padding: 0 6px; font-size: 0.82rem; font-weight: 600; }
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .checkout-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 56px 24px 28px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #1e293b;
+    }
+    @media (max-width: 860px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    footer h4 { color: #fff; margin: 0 0 14px; font-size: 0.95rem; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 8px; font-size: 0.86rem; cursor: pointer; }
+    footer li:hover { color: #fff; }
+    .newsletter { display: flex; gap: 8px; margin-top: 10px; }
+    .newsletter input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+    .newsletter button {
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: none;
+      background: #fff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #64748b;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement">FREE GLOBAL EXPRESS SHIPPING ON ALL 2026–2030 PRE-ORDERS</div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="logo" onclick="navigate('home')">NEXTGEN.</div>
+
+      <nav class="nav-links" id="mainNav">
+        <span class="nav-link active" data-route="home" onclick="navigate('home')">Home</span>
+        <span class="nav-link" data-route="collection" data-cat="All" onclick="openCollection('All')">Catalog</span>
+        <span class="nav-link" data-route="collection" data-cat="Smartphones" onclick="openCollection('Smartphones')">Smartphones</span>
+        <span class="nav-link" data-route="collection" data-cat="Vehicles" onclick="openCollection('Vehicles')">Vehicles</span>
+        <span class="nav-link" data-route="collection" data-cat="Wearables" onclick="openCollection('Wearables')">Wearables</span>
+        <span class="nav-link" data-route="collection" data-cat="Robotics" onclick="openCollection('Robotics')">Robotics</span>
+      </nav>
+
+      <div class="nav-actions">
+        <input type="search" class="search-input" id="searchInput" placeholder="Search products..." />
+        <button class="cart-trigger" onclick="toggleCart(true)">
+          <span>Cart</span>
+          <span id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="appRoot"></main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:10px;">NEXTGEN.</div>
+        <p style="font-size:0.86rem;max-width:300px;margin:0;">Flagship consumer hardware, autonomous vehicles, and personal robotics engineered for the next decade.</p>
+      </div>
+      <div>
+        <h4>Collections</h4>
+        <ul>
+          <li onclick="openCollection('All')">All Products</li>
+          <li onclick="openCollection('Smartphones')">Smartphones</li>
+          <li onclick="openCollection('Vehicles')">Electric &amp; Sky Vehicles</li>
+          <li onclick="openCollection('Wearables')">Spatial Wearables</li>
+          <li onclick="openCollection('Robotics')">Robotics &amp; Drones</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li onclick="navigate('home')">Track Pre-Order</li>
+          <li onclick="navigate('home')">2-Year Hardware Warranty</li>
+          <li onclick="navigate('home')">Trade-In Program</li>
+          <li onclick="navigate('home')">Shipping &amp; Returns</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Drop Alerts</h4>
+        <p style="font-size:0.84rem;margin:0;">Get notified when limited VTOL and Ultra editions restock.</p>
+        <div class="newsletter">
+          <input type="email" id="newsEmail" placeholder="you@domain.com" />
+          <button onclick="subscribeNewsletter()">Join</button>
+        </div>
+        <div id="newsMsg" style="font-size:0.78rem;color:#34d399;margin-top:6px;"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXTGEN Commerce Inc. All rights reserved.</span>
+      <span>Powered by Offline-First Service Worker Cache</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Shopping Cart (<span id="drawerCount">0</span>)</h3>
+      <button class="close-drawer" onclick="toggleCart(false)">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="drawerSubtotal">$0</span>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);">Taxes and express delivery calculated at checkout.</div>
+      <button class="checkout-btn" onclick="checkoutDemo()">Proceed to Checkout</button>
+      <div id="checkoutMsg" style="font-size:0.82rem;color:var(--green);margin-top:8px;text-align:center;"></div>
+    </div>
+  </aside>
+
+  <script>
+    // =====================================================
+    // 1. PRODUCT CATALOG (12 ITEMS WITH PICSUM SEEDS)
+    // =====================================================
+    const PRODUCTS = [
+      {
+        id: 'iphone-18-pro',
+        title: 'iPhone 18 Pro',
+        category: 'Smartphones',
+        price: 1199,
+        badge: 'Best Seller',
+        image: 'https://picsum.photos/seed/iphone18pro/800/600',
+        variants: ['256GB Titanium', '512GB Titanium', '1TB Obsidian'],
+        shortDesc: 'Zero-bezel OLED, A20 Pro neural chip, and periscope optical zoom.',
+        description: 'Engineered from aerospace-grade brushed titanium with an under-display FaceID array, A20 Pro 2nm silicon, and 48MP quad-prism telephoto optics.',
+        specs: ['A20 Pro 2nm Chip', '6.3" 144Hz ProMotion', '48MP Quad Camera', 'Satellite Mesh 2.0']
+      },
+      {
+        id: 'iphone-19-ultra',
+        title: 'iPhone 19 Ultra',
+        category: 'Smartphones',
+        price: 1499,
+        badge: 'New Release',
+        image: 'https://picsum.photos/seed/iphone19ultra/800/600',
+        variants: ['512GB Silver', '1TB Carbon', '2TB Studio'],
+        shortDesc: 'Portless solid-state flagship with spatial cinema capture.',
+        description: 'Our most advanced smartphone ever—featuring a seamless unibody glass-titanium chassis, micro-lens 3,500-nit display, and real-time spatial video rendering.',
+        specs: ['A21 Ultra Silicon', '6.9" Micro-Lens OLED', 'Portless MagCharge', 'Wi-Fi 7 Tri-Band']
+      },
+      {
+        id: 'tesla-cybertruck',
+        title: 'Tesla Cybertruck AWD',
+        category: 'Vehicles',
+        price: 79990,
+        badge: 'In Stock',
+        image: 'https://picsum.photos/seed/cybertruckev/800/600',
+        variants: ['Dual Motor AWD', 'Cyberbeast Tri-Motor'],
+        shortDesc: '30X cold-rolled stainless steel exoskeleton with steer-by-wire.',
+        description: 'Built with an ultra-hard stainless steel structural skin, shatter-resistant armor glass, 11,000 lbs towing capacity, and adaptive air suspension.',
+        specs: ['0–60 mph in 2.6s', '340 mi Est. Range', 'Steer-by-Wire', '11.5 kW Powershare']
+      },
+      {
+        id: 'tesla-flying-car',
+        title: 'Tesla Model A Flying Car',
+        category: 'Vehicles',
+        price: 249000,
+        badge: 'Pre-Order',
+        image: 'https://picsum.photos/seed/flyingcarvtol/800/600',
+        variants: ['Standard Range VTOL', 'Founders Edition'],
+        shortDesc: 'Dual-mode road and vertical takeoff electric commuter craft.',
+        description: 'Transitions smoothly from highway driving to vertical electric flight using eight enclosed ducted rotors, carbon-fiber airframe, and tri-redundant flight autopilot.',
+        specs: ['VTOL Ducted Lift', '220 mi Air Range', 'Autopilot SkyNet', '2-Seat Panoramic']
+      },
+      {
+        id: 'apple-vision-air',
+        title: 'Vision Air 2 Headset',
+        category: 'Wearables',
+        price: 1999,
+        badge: 'Popular',
+        image: 'https://picsum.photos/seed/vrheadsetpro/800/600',
+        variants: ['256GB Solo Knit', '512GB Dual Loop'],
+        shortDesc: 'Ultra-light 290g spatial computer with 8K micro-OLED lenses.',
+        description: 'All-day wearable mixed reality with zero-latency passthrough, eye-and-gesture tracking, and seamless Mac/iPhone virtual workspace mirroring.',
+        specs: ['Dual 8K Micro-OLED', '290g Magnesium Frame', 'M4 Spatial Co-Chip', '4-Hr External Pack']
+      },
+      {
+        id: 'quantum-watch-x',
+        title: 'Quantum Watch Ultra X',
+        category: 'Wearables',
+        price: 799,
+        badge: '',
+        image: 'https://picsum.photos/seed/smartwatchx/800/600',
+        variants: ['49mm Natural', '49mm Matte Black'],
+        shortDesc: '14-day solid-state battery with non-invasive hydration & ECG sensors.',
+        description: 'Crafted for endurance athletes and explorers with dual-frequency precision GPS, sapphire crystal face, and 100m dive certification.',
+        specs: ['14-Day Battery', 'Sapphire Crystal', 'Dual-Freq GPS', '100m Water Rated']
+      },
+      {
+        id: 'boston-spot-mini',
+        title: 'Atlas Home Companion Bot',
+        category: 'Robotics',
+        price: 16500,
+        badge: 'Limited',
+        image: 'https://picsum.photos/seed/humanoidrobot/800/600',
+        variants: ['Home Edition', 'Developer SDK'],
+        shortDesc: 'Bipedal household assistant with dexterous multi-finger hands.',
+        description: 'Powered by on-device vision-language-action models to organize rooms, carry groceries, inspect home security, and charge itself autonomously.',
+        specs: ['28 DoF Actuators', '360° LiDAR + RGB', '20 kg Payload', 'Auto-Dock Charging']
+      },
+      {
+        id: 'aeroscout-drone',
+        title: 'AeroScout 8K Cinema Drone',
+        category: 'Robotics',
+        price: 1599,
+        badge: '',
+        image: 'https://picsum.photos/seed/cinemadrone8k/800/600',
+        variants: ['Standard Kit', 'Fly More Combo'],
+        shortDesc: 'Autonomous obstacle-avoiding drone with 1-inch Hasselblad sensor.',
+        description: 'Captures cinema-grade 8K RAW footage at up to 60 fps with omnidirectional millimeter-wave radar and 48-minute flight endurance.',
+        specs: ['8K 60fps RAW', '360° Radar Sense', '48-Min Flight', '15 km OcuSync']
+      },
+      {
+        id: 'cyberquad-atv',
+        title: 'CyberQuad Electric ATV',
+        category: 'Vehicles',
+        price: 6900,
+        badge: '',
+        image: 'https://picsum.photos/seed/electricatv/800/600',
+        variants: ['Matte Steel', 'Stealth Black'],
+        shortDesc: 'All-terrain electric four-wheeler designed to dock inside Cybertruck.',
+        description: 'Features adjustable hydraulic coil-over suspension, high-torque hub motors, and instant onboard charging from the Cybertruck bed outlet.',
+        specs: ['45 mph Top Speed', '65 mi Trail Range', 'Steel Tubular Frame', 'Reverse Assist']
+      },
+      {
+        id: 'holodesk-32',
+        title: 'HoloDesk 32" Spatial Monitor',
+        category: 'Smartphones',
+        price: 2799,
+        badge: 'Creator Pick',
+        image: 'https://picsum.photos/seed/studiomonitor32/800/600',
+        variants: ['Standard Stand', 'VESA Pro Arm'],
+        shortDesc: 'Glasses-free 3D light-field display for 3D CAD and video editors.',
+        description: 'High-speed eye-tracking cameras dynamically steer stereoscopic light fields so CAD models, Blender scenes, and UI layers float in real depth.',
+        specs: ['6K Light-Field', 'Eye-Tracking Array', 'Thunderbolt 5', '99% DCI-P3']
+      },
+      {
+        id: 'neural-band-pro',
+        title: 'NeuralPulse Gesture Band',
+        category: 'Wearables',
+        price: 349,
+        badge: '',
+        image: 'https://picsum.photos/seed/neuralband/800/600',
+        variants: ['Small / Medium', 'Large'],
+        shortDesc: 'sEMG wrist controller for touchless typing and 3D object manipulation.',
+        description: 'Reads motor-neuron signals at your wrist to translate subtle finger pinches and swipes into zero-latency commands across your laptop and headset.',
+        specs: ['sEMG Neural Array', 'Bluetooth LE 6', '5-Day Battery', 'IP68 Waterproof']
+      },
+      {
+        id: 'starlink-pocket',
+        title: 'Starlink Mini Roam Dish',
+        category: 'Robotics',
+        price: 599,
+        badge: 'Travel Ready',
+        image: 'https://picsum.photos/seed/satellitedish/800/600',
+        variants: ['Backpack Kit', 'Vehicle Roof Mount'],
+        shortDesc: 'Laptop-sized phased-array satellite terminal with built-in Wi-Fi router.',
+        description: 'Delivers low-latency 250 Mbps satellite internet anywhere on Earth while running directly off a 100W USB-C power bank.',
+        specs: ['250+ Mbps Down', 'USB-C PD Powered', 'Built-in Wi-Fi 6', '1.1 kg Weight']
+      }
+    ];
+
+    // =====================================================
+    // 2. PERSISTENT STORE STATE (SURVIVES WIFI DROP)
+    // =====================================================
+    const STORE_STATE_KEY = 'shopify_nextgen_state_v1';
+    const CACHE_NAME = 'shopify-offline-cache-v1';
+    const OFFLINE_KEY = '/offline-arcade.html';
+
+    let state = loadState();
+
+    function defaultState() {
+      return {
+        route: 'home',          // 'home' | 'collection' | 'product'
+        category: 'All',
+        sortBy: 'featured',
+        searchQuery: '',
+        productId: null,
+        selectedVariant: '',
+        pdpQty: 1,
+        cartOpen: false,
+        cart: []                // [{ id, variant, qty }]
+      };
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_STATE_KEY));
+        return saved ? { ...defaultState(), ...saved } : defaultState();
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_STATE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function money(n) {
+      return '$' + Number(n).toLocaleString('en-US');
+    }
+
+    // =====================================================
+    // 3. NAVIGATION & CART ACTIONS
+    // =====================================================
+    function navigate(route) {
+      state.route = route;
+      if (route !== 'product') state.productId = null;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCollection(category) {
+      state.route = 'collection';
+      state.category = category || 'All';
+      state.productId = null;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProduct(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      state.route = 'product';
+      state.productId = p.id;
+      state.selectedVariant = p.variants[0];
+      state.pdpQty = 1;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectVariant(variant) {
+      state.selectedVariant = variant;
+      saveState();
+      renderApp();
+    }
+
+    function adjustPdpQty(delta) {
+      state.pdpQty = Math.max(1, state.pdpQty + delta);
+      saveState();
+      renderApp();
+    }
+
+    function addToCart(productId, variant, qty = 1) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const chosenVariant = variant || p.variants[0];
+      const existing = state.cart.find(item => item.id === productId && item.variant === chosenVariant);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ id: productId, variant: chosenVariant, qty });
+      }
+      state.cartOpen = true;
+      saveState();
+      renderCartDrawer();
+      toggleCart(true);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveState();
+      renderCartDrawer();
+    }
+
+    function toggleCart(open) {
+      state.cartOpen = open;
+      saveState();
+      document.getElementById('cartDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function checkoutDemo() {
+      if (state.cart.length === 0) return;
+      document.getElementById('checkoutMsg').textContent = 'Order state saved! Disconnect Wi-Fi anytime to test offline fallback.';
+    }
+
+    function subscribeNewsletter() {
+      const email = document.getElementById('newsEmail').value.trim();
+      if (!email) return;
+      document.getElementById('newsMsg').textContent = 'Subscribed to NEXTGEN drop alerts.';
+      document.getElementById('newsEmail').value = '';
+    }
+
+    // =====================================================
+    // 4. VIEW RENDERERS (HOME, COLLECTION, PRODUCT, CART)
+    // =====================================================
+    function updateActiveNav() {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const r = link.dataset.route;
+        const c = link.dataset.cat;
+        const isMatch =
+          (state.route === 'home' && r === 'home') ||
+          (state.route === 'collection' && r === 'collection' && c === state.category);
+        link.classList.toggle('active', Boolean(isMatch));
+      });
+    }
+
+    function productCardHTML(p) {
+      return `
+        <article class="card">
+          <div class="card-img-wrap" onclick="openProduct('${p.id}')">
+            ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+            <img src="${p.image}" alt="${p.title}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.category}</div>
+            <h3 class="card-title" onclick="openProduct('${p.id}')">${p.title}</h3>
+            <p class="card-desc">${p.shortDesc}</p>
+            <div class="card-footer">
+              <span class="price">${money(p.price)}</span>
+              <button class="add-btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const featured = PRODUCTS.slice(0, 8);
+      return `
+        <section class="hero">
+          <img src="https://picsum.photos/seed/futuretechhero/1400/600" alt="Future Hardware Showcase" />
+          <div class="hero-content">
+            <span class="hero-tag">2026 Flagship Lineup</span>
+            <h1>Hardware Built for Tomorrow.</h1>
+            <p>Explore the iPhone 19 Ultra, Tesla Cybertruck, VTOL Flying Car, and spatial wearables—with instant offline resilience.</p>
+            <button class="btn-white" onclick="openCollection('All')">Shop Full Catalog</button>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Featured Innovations</h2>
+              <div style="color:var(--muted);font-size:0.9rem;">Click any product to view its full product page and variants.</div>
+            </div>
+            <button class="link-btn" onclick="openCollection('All')">View All 12 Products →</button>
+          </div>
+          <div class="product-grid">
+            ${featured.map(productCardHTML).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCollection() {
+      const categories = ['All', 'Smartphones', 'Vehicles', 'Wearables', 'Robotics'];
+      let list = [...PRODUCTS];
+
+      if (state.category !== 'All') {
+        list = list.filter(p => p.category === state.category);
+      }
+      if (state.searchQuery.trim()) {
+        const q = state.searchQuery.toLowerCase();
+        list = list.filter(p =>
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.shortDesc.toLowerCase().includes(q)
+        );
+      }
+      if (state.sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (state.sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+      return `
+        <div class="breadcrumb">
+          <span onclick="navigate('home')">Home</span> / <strong>${state.category} Collection</strong>
+        </div>
+
+        <div class="section-head" style="margin-bottom:6px;">
+          <h2>${state.category === 'All' ? 'All Products' : state.category} (${list.length})</h2>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills">
+            ${categories.map(cat => `
+              <button class="pill ${state.category === cat ? 'active' : ''}" onclick="openCollection('${cat}')">${cat}</button>
+            `).join('')}
+          </div>
+          <select class="sort-select" onchange="changeSort(this.value)">
+            <option value="featured" ${state.sortBy === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+            <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+            <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="product-grid">
+          ${list.length ? list.map(productCardHTML).join('') : '<p>No products match your filter.</p>'}
+        </div>
+      `;
+    }
+
+    function changeSort(val) {
+      state.sortBy = val;
+      saveState();
+      renderApp();
+    }
+
+    function renderProductPage() {
+      const p = PRODUCTS.find(x => x.id === state.productId) || PRODUCTS[0];
+      const activeVar = state.selectedVariant || p.variants[0];
+      const related = PRODUCTS.filter(x => x.id !== p.id).slice(0, 4);
+
+      return `
+        <div class="breadcrumb">
+          <span onclick="navigate('home')">Home</span> /
+          <span onclick="openCollection('${p.category}')">${p.category}</span> /
+          <strong>${p.title}</strong>
+        </div>
+
+        <section class="pdp-grid">
+          <div class="pdp-gallery">
+            <img src="${p.image}" alt="${p.title}" />
+          </div>
+
+          <div class="pdp-info">
+            <span class="card-cat">${p.category}</span>
+            <h1>${p.title}</h1>
+            <div class="pdp-price">${money(p.price)}</div>
+            <p class="pdp-desc">${p.description}</p>
+
+            <span class="variant-label">Select Configuration</span>
+            <div class="variant-group">
+              ${p.variants.map(v => `
+                <button class="variant-btn ${activeVar === v ? 'active' : ''}" onclick="selectVariant('${v}')">${v}</button>
+              `).join('')}
+            </div>
+
+            <div class="pdp-actions">
+              <div class="qty-box">
+                <button onclick="adjustPdpQty(-1)">−</button>
+                <span>${state.pdpQty}</span>
+                <button onclick="adjustPdpQty(1)">+</button>
+              </div>
+              <button class="pdp-add" onclick="addToCart('${p.id}', '${activeVar}', ${state.pdpQty})">
+                Add to Cart — ${money(p.price * state.pdpQty)}
+              </button>
+            </div>
+
+            <div class="specs-list">
+              ${p.specs.map(s => `<div class="spec-item">✓ ${s}</div>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h2>You May Also Like</h2>
+          </div>
+          <div class="product-grid">
+            ${related.map(productCardHTML).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('drawerBody');
+      const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('drawerCount').textContent = totalItems;
+
+      if (state.cart.length === 0) {
+        body.innerHTML = '<p style="color:var(--muted);text-align:center;margin-top:40px;">Your cart is currently empty.</p>';
+        document.getElementById('drawerSubtotal').textContent = '$0';
+        return;
+      }
+
+      let subtotal = 0;
+      body.innerHTML = state.cart.map((item, idx) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return '';
+        subtotal += p.price * item.qty;
+        return `
+          <div class="drawer-item">
+            <img src="${p.image}" alt="${p.title}" />
+            <div class="drawer-item-info">
+              <div class="drawer-item-title">${p.title}</div>
+              <div class="drawer-item-meta">${item.variant} · ${money(p.price)}</div>
+              <div class="mini-qty">
+                <button onclick="updateCartQty(${idx}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+            <div style="font-weight:700;font-size:0.9rem;">${money(p.price * item.qty)}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('drawerSubtotal').textContent = money(subtotal);
+    }
+
+    function renderApp() {
+      updateActiveNav();
+      const root = document.getElementById('appRoot');
+      if (state.route === 'collection') {
+        root.innerHTML = renderCollection();
+      } else if (state.route === 'product') {
+        root.innerHTML = renderProductPage();
+      } else {
+        root.innerHTML = renderHome();
+      }
+      renderCartDrawer();
+      toggleCart(state.cartOpen);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      if (state.route !== 'collection') state.route = 'collection';
+      saveState();
+      renderApp();
+    });
+
+    // =====================================================
+    // 5. CACHED OFFLINE MINI-GAME (NO INTERNET FALLBACK)
+    // =====================================================
+    const offlineArcadeHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Internet — NEXTGEN Offline Arcade</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #090d16;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .status-pill {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid #f43f5e;
+      color: #fda4af;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 4px 0; font-size: 1.55rem; color: #38bdf8; }
+    p { margin: 0 0 14px; color: #94a3b8; font-size: 0.9rem; max-width: 440px; }
+    .hud {
+      width: 360px;
+      max-width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    canvas {
+      background: #111827;
+      border: 2px solid #334155;
+      border-radius: 14px;
+      max-width: 100%;
+      touch-action: none;
+    }
+    .saved-note {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #34d399;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-pill">No Internet Connection — Loaded from Cache Storage</div>
+  <h1>Packet Catcher</h1>
+  <p>Your shopping cart and active product page are safely saved. Catch green packets while offline — turn Wi-Fi back on to return right where you left off.</p>
+  <div class="hud">
+    <span>Score: <span id="score">0</span></span>
+    <span>Best: <span id="best">0</span></span>
+  </div>
+  <canvas id="game" width="360" height="360"></canvas>
+  <div class="saved-note" id="netNote">Waiting for Wi-Fi connection to resume shopping...</div>
+
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best');
+    let score = 0, best = 0;
+    const paddle = { x: 140, y: 332, w: 80, h: 14 };
+    const items = [];
+
+    function movePaddle(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      paddle.x = Math.max(0, Math.min(canvas.width - paddle.w, clientX - rect.left - paddle.w / 2));
+    }
+    canvas.addEventListener('mousemove', e => movePaddle(e.clientX));
+    canvas.addEventListener('touchmove', e => { e.preventDefault(); movePaddle(e.touches[0].clientX); }, { passive: false });
+
+    setInterval(() => {
+      items.push({
+        x: Math.random() * (canvas.width - 24) + 12,
+        y: -14,
+        r: 10,
+        vy: 2.6 + Math.random() * 2.4,
+        bad: Math.random() < 0.25
+      });
+    }, 620);
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 6);
+      ctx.fill();
+
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.vy;
+
+        ctx.fillStyle = it.bad ? '#f43f5e' : '#34d399';
+        ctx.beginPath();
+        ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (it.y + it.r >= paddle.y && it.y - it.r <= paddle.y + paddle.h &&
+            it.x >= paddle.x && it.x <= paddle.x + paddle.w) {
+          score = it.bad ? Math.max(0, score - 2) : score + 1;
+          if (score > best) best = score;
+          scoreEl.textContent = score;
+          bestEl.textContent = best;
+          items.splice(i, 1);
+          continue;
+        }
+        if (it.y > canvas.height + 20) items.splice(i, 1);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    window.addEventListener('online', () => {
+      document.getElementById('netNote').textContent = 'Wi-Fi restored! Restoring your last page & cart...';
+      location.reload();
+    });
+  <\/script>
+</body>
+</html>`;
+
+    // =====================================================
+    // 6. CACHE STORAGE, SERVICE WORKER & WIFI WATCHER
+    // =====================================================
+    async function storeOfflineGameInCache() {
+      if (!('caches' in window)) return;
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(
+        OFFLINE_KEY,
+        new Response(offlineArcadeHTML, {
+          headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        })
+      );
+    }
+
+    function initServiceWorker() {
+      if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+      const swCode = `
+        const CACHE_NAME = '${CACHE_NAME}';
+        const OFFLINE_KEY = '${OFFLINE_KEY}';
+        const OFFLINE_HTML = ${JSON.stringify(offlineArcadeHTML)};
+
+        self.addEventListener('install', event => {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(OFFLINE_KEY, new Response(OFFLINE_HTML, {
+                headers: { 'Content-Type': 'text/html; charset=utf-8' }
+              }))
+            )
+          );
+          self.skipWaiting();
+        });
+
+        self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+
+        self.addEventListener('fetch', event => {
+          if (event.request.mode === 'navigate') {
+            event.respondWith(
+              fetch(event.request).catch(() => caches.match(OFFLINE_KEY))
+            );
+          }
+        });
+      `;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+    }
+
+    async function switchToOfflineArcade() {
+      saveState();
+      let html = offlineArcadeHTML;
+      if ('caches' in window) {
+        const cached = await caches.match(OFFLINE_KEY);
+        if (cached) html = await cached.text();
+      }
+      document.open();
+      document.write(html);
+      document.close();
+    }
+
+    window.addEventListener('offline', switchToOfflineArcade);
+    window.addEventListener('online', () => {
+      state = loadState();
+      renderApp();
+    });
+
+    // Boot storefront
+    document.getElementById('searchInput').value = state.searchQuery || '';
+    renderApp();
+    storeOfflineGameInCache();
+    initServiceWorker();
+
+    if (!navigator.onLine) {
+      switchToOfflineArcade();
+    }
+  </script>
+</body>
+</html>
